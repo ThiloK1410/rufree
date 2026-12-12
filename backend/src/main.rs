@@ -1,10 +1,25 @@
+mod api;
+mod state;
+mod db;
+
+use db::DB;
+use state::State;
+
 use axum::Router;
 use axum::routing::get;
 
 #[tokio::main]
-async fn main() {
-    let app = Router::new().route("/", get(|| async { "Hello World" }));
+async fn main() -> anyhow::Result<()> {
+    let state = State::new(DB::open_default().await?);
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
-    axum::serve(listener, app).await.unwrap();
+    let app = Router::new()
+        .route("/", get(|| async { "Hello World" }))
+        .nest("/api", api::routes())
+        .with_state(state);
+
+
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
+    println!("listening on {}", listener.local_addr()?);
+    axum::serve(listener, app).await?;
+    Ok(())
 }
