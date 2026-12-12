@@ -4,5 +4,14 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# backend runtime
 axum = "0.8.9"
 tokio = { version = "1.54.1", features = ["full"] }
+
+# database
+diesel = { version = "2.4.1", features = ["sqlite", "returning_clauses_for_sqlite_3_35"] }
+deadpool-diesel = { version = "0.7.0", features = ["sqlite"] }
+diesel_migrations = "2.4.0"
+
+# ergonomics
+anyhow = "1.0.105"
