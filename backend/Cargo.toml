@@ -12,6 +12,12 @@ tokio = { version = "1.54.1", features = ["full"] }
 diesel = { version = "2.4.1", features = ["sqlite", "returning_clauses_for_sqlite_3_35"] }
 deadpool-diesel = { version = "0.7.0", features = ["sqlite"] }
 diesel_migrations = "2.4.0"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+# structs shared with frontend
+shared = { path = "../shared", features = ["backend"] }
 
 # ergonomics
 anyhow = "1.0.105"
+thiserror = "2.0.21"
+tracing = "0.1.44"
