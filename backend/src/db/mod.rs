@@ -1,5 +1,9 @@
 mod connection;
 mod migrations;
+pub(crate) mod error;
+pub(crate) mod schema;
+mod models;
+mod queries;
 
 use connection::create_pool;
 use deadpool_diesel::sqlite::Pool;

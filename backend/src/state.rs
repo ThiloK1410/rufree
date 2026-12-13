@@ -1,11 +1,11 @@
 use crate::db::DB;
 
 #[derive(Clone)]
-pub struct State {
+pub struct AppState {
     pub db: DB,
 }
 
-impl State {
+impl AppState {
     pub fn new(db: DB) -> Self {
         Self { db }
     }

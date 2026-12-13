@@ -3,14 +3,14 @@ mod state;
 mod db;
 
 use db::DB;
-use state::State;
+use state::AppState;
 
 use axum::Router;
 use axum::routing::get;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let state = State::new(DB::open_default().await?);
+    let state = AppState::new(DB::open_default().await?);
 
     let app = Router::new()
         .route("/", get(|| async { "Hello World" }))
