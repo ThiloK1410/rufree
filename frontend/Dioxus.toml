@@ -19,3 +19,7 @@ script = []
 # Javascript code file
 # serve: [dev-server] only
 script = []
+
+# Forward API calls to the axum backend during `dx serve`
+[[web.proxy]]
+backend = "http://127.0.0.1:3000/api/"

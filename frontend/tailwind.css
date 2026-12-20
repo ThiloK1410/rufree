@@ -1,1 +1,209 @@
+/* Remote font imports must come before everything else */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Raw palette: pure monochrome (chroma 0), switched by color scheme.
+ * Edit values here; the @theme block below maps them to Tailwind utilities.
+ * ------------------------------------------------------------------------- */
+:root {
+  /* Background layers: lowest → highest (~0.035 L apart) */
+  --sunken: oklch(0.87 0 0);    /* wells, inputs, tracks */
+  --base: oklch(0.915 0 0);     /* page background */
+  --surface: oklch(0.95 0 0);   /* panels */
+  --raised: oklch(0.98 0 0);    /* material cards, elevated panels */
+  --overlay: oklch(1 0 0);      /* menus, popovers, dialogs */
+
+  /* Foreground: strongest → weakest */
+  --fg: oklch(0.17 0 0);
+  --fg-muted: oklch(0.4 0 0);
+  --fg-subtle: oklch(0.55 0 0);
+  --fg-disabled: oklch(0.72 0 0);
+
+  /* Lines */
+  --line: oklch(0.83 0 0);
+  --line-strong: oklch(0.7 0 0);
+
+  /* Inverted (primary buttons, selected states) */
+  --inverse: oklch(0.17 0 0);
+  --on-inverse: oklch(0.98 0 0);
+
+  /* Shadow light sources */
+  --light: oklch(1 0 0 / 0.9);
+  --shade: oklch(0 0 0 / 0.16);
+  /* Close, crisp layer of the neumorphic shadows (contact), and the lit top-left rim */
+  --light-near: oklch(1 0 0 / 0.8);
+  --shade-near: oklch(0 0 0 / 0.12);
+  --rim: oklch(1 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sunken: oklch(0.14 0 0);
+    --base: oklch(0.19 0 0);
+    --surface: oklch(0.235 0 0);
+    --raised: oklch(0.28 0 0);
+    --overlay: oklch(0.33 0 0);
+
+    --fg: oklch(0.97 0 0);
+    --fg-muted: oklch(0.78 0 0);
+    --fg-subtle: oklch(0.62 0 0);
+    --fg-disabled: oklch(0.45 0 0);
+
+    --line: oklch(0.34 0 0);
+    --line-strong: oklch(0.46 0 0);
+
+    --inverse: oklch(0.97 0 0);
+    --on-inverse: oklch(0.16 0 0);
+
+    --light: oklch(1 0 0 / 0.06);
+    --shade: oklch(0 0 0 / 0.55);
+    --light-near: oklch(1 0 0 / 0.07);
+    --shade-near: oklch(0 0 0 / 0.45);
+    --rim: oklch(1 0 0 / 0.06);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Tailwind tokens. `inline` makes utilities read the vars where they're used,
+ * so the dark-mode values above apply.
+ * ------------------------------------------------------------------------- */
+@theme inline {
+  /* bg-*, text-*, border-*, ring-*, … */
+  --color-sunken: var(--sunken);
+  --color-base: var(--base);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-disabled: var(--fg-disabled);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+
+  /* Neumorphism: shadow-neu-sm, shadow-neu, shadow-neu-lg, shadow-neu-inset.
+     Two shadows per side (after iamsajid.com): a close crisp one at a third of the
+     distance (contact) and the far soft one (ambient), plus a 1px lit rim on raised ones. */
+  --shadow-neu-sm:
+    -1px -1px 2px var(--light-near), -3px -3px 6px var(--light),
+    1px 1px 2px var(--shade-near), 3px 3px 6px var(--shade),
+    inset 1px 1px 1px var(--rim);
+  --shadow-neu:
+    -2px -2px 4px var(--light-near), -6px -6px 14px var(--light),
+    2px 2px 4px var(--shade-near), 6px 6px 14px var(--shade),
+    inset 1px 1px 1px var(--rim);
+  --shadow-neu-lg:
+    -4px -4px 8px var(--light-near), -12px -12px 24px var(--light),
+    4px 4px 8px var(--shade-near), 12px 12px 24px var(--shade),
+    inset 1px 1px 1px var(--rim);
+  --shadow-neu-inset:
+    inset 1px 1px 2px var(--shade-near), inset 3px 3px 7px var(--shade),
+    inset -1px -1px 2px var(--light-near), inset -3px -3px 7px var(--light);
+
+  /* Material elevation: shadow-e1 … shadow-e4 */
+  --shadow-e1: 0 1px 2px var(--shade);
+  --shadow-e2: 0 1px 2px var(--shade), 0 2px 6px -1px var(--shade);
+  --shadow-e3: 0 2px 4px var(--shade), 0 8px 16px -4px var(--shade);
+  --shadow-e4: 0 4px 8px var(--shade), 0 16px 32px -8px var(--shade);
+}
+
+@theme {
+  /* font-sans (the default) and font-mono */
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shortcuts
+ * ------------------------------------------------------------------------- */
+
+/* Neumorphic elements are transparent: same material as the plane they sit on,
+   pushed up (neu) or pressed in (neu-inset). Never give them their own background. */
+
+/* Raised block */
+@utility neu {
+  @apply bg-transparent shadow-neu;
+}
+
+/* Pressed-in well (inputs, tracks) */
+@utility neu-inset {
+  @apply bg-transparent shadow-neu-inset;
+}
+
+/* Button: raised, sinks in while pressed */
+@utility neu-button {
+  @apply bg-transparent shadow-neu-sm transition-shadow duration-150 active:shadow-neu-inset;
+}
+
+/* Switch: put on a <button role="switch" aria-checked="true|false">.
+   Off: neumorphic well with a raised thumb. On: inverted track, thumb slides right.
+   The thumb is ::after, so the switch is a single element. */
+@utility switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: --spacing(12);
+  height: --spacing(7);
+  border-radius: calc(infinity * 1px);
+  cursor: pointer;
+  background-color: transparent;
+  /* Single-layer inset on purpose: layered shadows smudge at this size */
+  box-shadow: inset 3px 3px 7px var(--shade), inset -3px -3px 7px var(--light);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: --spacing(1);
+    left: --spacing(1);
+    width: --spacing(5);
+    height: --spacing(5);
+    border-radius: calc(infinity * 1px);
+    background-color: var(--color-raised);
+    box-shadow: var(--shadow-e2);
+    transition: translate 200ms ease, background-color 200ms ease;
+  }
+
+  /* On: same pressed-in shape as off, but faint. A full-strength highlight glows on
+     the inverted track. The highlight shows on the dark track (light mode), the shade on the light one (dark mode). */
+  &[aria-checked="true"] {
+    background-color: var(--color-inverse);
+    box-shadow:
+      inset 2px 2px 4px oklch(0 0 0 / 0.3),
+      inset -2px -2px 4px oklch(1 0 0 / 0.20);
+  }
+  &[aria-checked="true"]::after {
+    translate: --spacing(5) 0;
+    background-color: var(--color-on-inverse);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 3px;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+  /* App, not document: the page never scrolls. Long content goes in its own scroll box. */
+  html,
+  body,
+  #main {
+    @apply h-full overflow-hidden;
+  }
+  body {
+    @apply bg-base text-fg antialiased;
+  }
+}
