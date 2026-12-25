@@ -21,6 +21,7 @@ impl Into<User> for UserRow {
 }
 
 
+// warum gibts dieses struct und warum wird nicht das aus /shared verwendet?
 #[derive(Insertable)]
 #[diesel(table_name = user)]
 #[diesel(check_for_backend(diesel::sqlite::Sqlite))]
